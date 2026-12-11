@@ -9,7 +9,7 @@ static int is_single_token(const char *args) {
         if (isspace((unsigned char)* args)) return 0;
     }
     return 1;
-};
+}
 
 static void skip_ws_and_comment(char** str) {
     char* p = *str;
@@ -19,7 +19,7 @@ static void skip_ws_and_comment(char** str) {
         while(*p && *p != '\n') p++;
     }
     *str = p;
-};
+}
 
 static int convert_to_int(char* str, int lo, int high, int* out) {
     if (!str || *str == '\0' || !out) return -1;
@@ -79,7 +79,7 @@ static int parse_proxy_pass(Location* loc, char* url) {
     };
     loc->upstream_port = port;
     return 0; 
-};
+}
 
 static int parse_directive(char** p, char** name, char** args) {
     skip_ws_and_comment(p);
@@ -174,7 +174,7 @@ static int parse_location(char** buff, ServerBlock* s, char* prefix) {
             fprintf(stderr, "config: unexpected end of file inside location '%s' (missing '}')\n", loc->prefix);
         return -1;
     }
-};
+}
 
 
 static int parse_server(ServerBlock* s, char** buf) {
@@ -218,7 +218,7 @@ static int parse_server(ServerBlock* s, char** buf) {
         }
 
     }
-};
+}
 
 int parse_config(NgnixConfig *cfg, char* buf) {
     memset(cfg, 0, sizeof(*cfg));
@@ -263,7 +263,7 @@ int parse_config(NgnixConfig *cfg, char* buf) {
         }
     }
     return 0;
-};
+}
 
 
 int config_load(NgnixConfig* cfg, const char* path) {
