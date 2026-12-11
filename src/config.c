@@ -131,7 +131,7 @@ static int parse_location(char** buff, ServerBlock* s, char* prefix) {
         return -1;
     }
     Location* loc = &s->locations[s->nlocations];
-    memset(loc, 0, sizeof(&loc));
+    memset(loc, 0, sizeof(*loc));
 
     if (copy_str(loc->prefix, prefix, sizeof(loc->prefix))) {
         fprintf(stderr, "Config: location prefix too long\n");
@@ -204,7 +204,7 @@ static int parse_server(ServerBlock* s, char** buf) {
         }
 
         if (term == '{') {
-            if (strcmp(name, "location") != 0 && !is_single_token(args)) {
+            if (strcmp(name, "location") != 0 || !is_single_token(args)) {
                 fprintf(stderr, "Config: expected 'location <prefix> {' \n");
                 return -1;
             }
@@ -255,12 +255,12 @@ int parse_config(NgnixConfig *cfg, char* buf) {
             ServerBlock* s = &cfg->servers[cfg->nservers];
             if (parse_server(s, &buf) < 0) return -1;
             cfg->nservers++;
-
-            if (cfg->nservers == 0) {
-                fprintf(stderr, "Config; no server block defined\n");
-                return -1;
-            }
         } 
+
+        if (cfg->nservers == 0) {
+            fprintf(stderr, "Config; no server block defined\n");
+            return -1;
+        }
     }
     return 0;
 };
